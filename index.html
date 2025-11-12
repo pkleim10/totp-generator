@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/webstorm-icon-logo.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TOTP Generator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="logo">
+  <a href="https://www.jetbrains.com/webstorm/">
+    <img src="/webstorm-logo.svg" alt="WebStorm logo" width="344"
+         height="90">
+  </a>
+</header>
+<main id="app">
+  <h1 class="title">
+    TOTP Generator
+  </h1>
+  <section class="totp">
+    <div class="totp-info">
+      <p class="totp-text">TOTP Code</p>
+      <p class="totp-value" id="totp-value">------</p>
+      <p class="totp-time" id="totp-time"></p>
+    </div>
+    <div class="totp-input">
+      <label for="secret-input">Shared Secret (Base32):</label>
+      <div style="width: 100%; margin-bottom: 10px;">
+        <div style="padding: 12px; background-color: rgba(0, 0, 0, 0.3); border-radius: 8px; margin-bottom: 10px;">
+          <div style="font-size: 14px; color: rgba(255, 255, 255, 0.7); margin-bottom: 8px;">Your Secret Key:</div>
+          <div id="secret-display" style="font-family: 'JetBrains Mono', monospace; font-size: 16px; word-break: break-all; color: rgba(76, 166, 255, 1);"></div>
+          <button id="generate-secret-btn" class="test-btn" style="margin-top: 10px; width: auto;">Generate New Secret</button>
+        </div>
+        <div style="font-size: 12px; color: rgba(255, 255, 255, 0.6); margin-top: 5px;">
+          Use this secret key in Apple Password app to set up a new account
+        </div>
+      </div>
+      <input type="text" id="secret-input" placeholder="Enter or paste your shared secret (Base32)" />
+      <div style="font-size: 12px; color: rgba(255, 255, 255, 0.6); margin-top: -5px;">
+        Standard TOTP: 30-second time step, 6-digit codes, HMAC-SHA1
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="technologies">
+  <img src="/technologies.svg" alt="List of supported technologies">
+</footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
